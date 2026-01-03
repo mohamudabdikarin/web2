@@ -1,0 +1,255 @@
+/* Variables for easy updates */
+:root {
+    --primary-color: #f97316; /* Action Orange */
+    --secondary-color: #0f172a; /* Deep Navy */
+    --text-main: #334155;
+    --text-light: #f8fafc;
+    --bg-light: #f1f5f9;
+    --white: #ffffff;
+    --container-width: 1100px;
+}
+
+/* Base Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    color: var(--text-main);
+    background-color: var(--white);
+}
+
+.container {
+    width: 90%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+}
+
+/* Typography */
+h1 { font-size: 2.5rem; line-height: 1.2; margin-bottom: 1rem; }
+h2 { font-size: 2rem; margin-bottom: 1.5rem; text-align: center; }
+p { margin-bottom: 1rem; }
+
+/* Navigation */
+.navbar {
+    background: var(--secondary-color);
+    padding: 1rem 0;
+    color: var(--white);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.5rem;
+    text-decoration: none;
+    color: var(--white);
+}
+
+.logo span { color: var(--primary-color); }
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-size: 0.9rem;
+}
+
+/* Buttons */
+.btn-primary {
+    display: inline-block;
+    background: var(--primary-color);
+    color: var(--white);
+    padding: 1rem 2rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background 0.3s;
+}
+
+.btn-primary:hover { background: #ea580c; }
+
+.btn-secondary {
+    border: 1px solid var(--white);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+}
+
+/* Sections */
+.hero {
+    padding: 4rem 0;
+    text-align: center;
+    background: var(--bg-light);
+}
+
+.trust-bar {
+    background: #e2e8f0;
+    padding: 1rem 0;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.features { padding: 4rem 0; }
+
+.feature-card {
+    background: var(--white);
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.testimonials {
+    background: var(--secondary-color);
+    color: var(--white);
+    padding: 4rem 0;
+}
+
+.testimonial-grid { display: grid; gap: 2rem; }
+
+blockquote {
+    font-style: italic;
+    border-left: 4px solid var(--primary-color);
+    padding-left: 1rem;
+}
+
+cite {
+    display: block;
+    margin-top: 1rem;
+    font-style: normal;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.final-cta {
+    padding: 5rem 0;
+    text-align: center;
+}
+
+.footer {
+    background: #020617;
+    color: #94a3b8;
+    padding: 3rem 0;
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+.footer-links a {
+    color: #94a3b8;
+    margin: 0 0.5rem;
+    text-decoration: none;
+}
+
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Subtle pulse for the main CTA to draw the eye without being distracting */
+@keyframes pulseSubtle {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4); }
+    70% { transform: scale(1.03); box-shadow: 0 0 0 10px rgba(249, 115, 22, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+}
+
+/* 2. Apply Entrance Animations */
+
+.hero h1 {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.hero p {
+    animation: fadeInUp 0.8s ease-out 0.2s forwards; /* Slight delay */
+    opacity: 0; /* Starts hidden, revealed by animation */
+}
+
+.hero .btn-primary {
+    animation: fadeInUp 0.8s ease-out 0.4s forwards, pulseSubtle 3s infinite 2s;
+    opacity: 0;
+}
+
+/* 3. Interactive Hover States */
+
+/* Feature cards lift slightly when hovered */
+.feature-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    border-color: var(--primary-color);
+}
+
+/* Button hover enrichment */
+.btn-primary {
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Nav links underline effect */
+nav a {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+
+
+
+/* Desktop Responsiveness */
+@media (min-width: 768px) {
+    h1 { font-size: 4rem; }
+    
+    .features .container {
+        display: flex;
+        gap: 2rem;
+    }
+    
+    .feature-card { flex: 1; }
+    
+    .testimonial-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
